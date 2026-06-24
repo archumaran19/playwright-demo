@@ -4,3 +4,10 @@ playwright-report/
 blob-report/
 playwright/.cache/
 output/
+
+# Local secrets — never commit real credentials
+config/config.properties
+probe.mjs
+
+# Throwaway recon scripts + saved session (contains live cookies)
+recon/

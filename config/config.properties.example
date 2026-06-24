@@ -1,0 +1,10 @@
+# Veeva Vault credentials — copy this file to "config.properties" and fill in real values.
+# config.properties is gitignored so your real credentials are never committed.
+
+veeva.baseUrl=https://login.veevavault.com/auth/login
+veeva.username=your.username@example.com
+veeva.password=your-password-here
+
+# Consent Capture test account (one whose Approved Email Consent is empty)
+veeva.accountId=V4T0000000XXXXX
+veeva.accountName=Lastname, Firstname

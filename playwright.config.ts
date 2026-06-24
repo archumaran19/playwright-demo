@@ -20,6 +20,8 @@ export default defineConfig({
     // Capture a trace and screenshot only when something fails — keeps runs fast.
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    // Optional slow-motion (in ms) for live demos: `SLOWMO=600 npm run test:headed`.
+    launchOptions: { slowMo: Number(process.env.SLOWMO) || 0 },
   },
 
   // An HTML report makes the CLI demo easy to show off.

@@ -68,6 +68,40 @@ Scraped 16 books from "Science Fiction".
 Cheapest book: "The Project" at £10.65 (1★)
 ```
 
+## More demos in this repo
+
+Beyond the bookstore scraper, the `tests/` folder includes:
+
+| Spec | What it does |
+| --- | --- |
+| `bookstore.spec.ts` | Scrapes the Science Fiction catalogue, finds the cheapest book. |
+| `duckduckgo-search.spec.ts` | Automates a web search for "archu" and verifies results. |
+| `google-search.spec.ts` | Same idea on Google — **skipped**, because Google blocks bots with a CAPTCHA (kept as a real-world example). |
+| `veeva-login.spec.ts` | Logs in to Veeva Vault CRM (see below). |
+
+### Veeva Vault login automation
+
+`tests/veeva-login.spec.ts` automates the two-step Veeva Vault login
+(username → Continue → password → Log In), waits 5 seconds on the home page,
+and screenshots the result.
+
+Credentials are read from a **properties file** so they stay out of the code:
+
+```bash
+cp config/config.properties.example config/config.properties
+# then edit config/config.properties with your real Veeva username/password
+```
+
+`config/config.properties` is gitignored, so real credentials are never
+committed. (A plaintext properties file is convenient but not highly secure —
+for shared/CI use a secrets manager or environment variables instead.)
+
+Run it (headed + slow-motion so you can watch):
+
+```bash
+SLOWMO=500 npx playwright test veeva-login --headed
+```
+
 ## How it stays reliable
 
 - Targets a **static demo site** designed for automation — no rate limits, no CAPTCHAs.
